@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-board-0: #f87171; /* red */
+  --color-board-1: #fb923c; /* orange */
+  --color-board-2: #fbbf24; /* amber */
+  --color-board-3: #34d399; /* emerald */
+  --color-board-4: #2dd4bf; /* teal */
+  --color-board-5: #60a5fa; /* blue */
+  --color-board-6: #818cf8; /* indigo */
+  --color-board-7: #c084fc; /* purple */
+  
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-sans);
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 dark:bg-zinc-950 dark:text-zinc-100 antialiased transition-colors duration-200;
+}
+
+/* Modern styling for dialog backdrops */
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+/* Custom scrollbar styling for the board and columns */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-zinc-700 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400 dark:bg-zinc-600;
+}
